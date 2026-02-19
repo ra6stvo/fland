@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-5xl mx-auto px-8 py-16">
+  <div class="flex gap-16">
+    <div class="w-80">
+      <img src="{{ freelancer.avatar }}" class="rounded-3xl w-full shadow-2xl">
+    </div>
+    <div class="flex-1">
+      <h1 class="text-6xl font-bold">{{ freelancer.username }}</h1>
+      <div class="text-4xl text-cyan-400 mt-4">{{ freelancer.specialty }}</div>
+      <div class="mt-12 text-2xl leading-relaxed">{{ freelancer.bio }}</div>
+      
+      <div class="mt-16 glass rounded-3xl p-10">
+        <h3 class="text-3xl font-bold mb-8">Отзывы</h3>
+        <div class="space-y-8">
+          <div class="border-l-4 border-cyan-400 pl-6">"Лучший фрилансер, с которым я работал!"</div>
+          <div class="border-l-4 border-cyan-400 pl-6">"Сделал проект за 3 дня вместо 10. 10/10"</div>
+        </div>
+      </div>
+      
+      <button onclick="alert('Сообщение отправлено! 💬'); confettiBurst()" class="mt-20 w-full py-9 text-3xl font-bold bg-gradient-to-r from-cyan-400 to-violet-500 text-black rounded-3xl btn-big">Написать фрилансеру</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

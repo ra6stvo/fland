@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-6xl mx-auto px-8 py-16">
+  <div class="flex gap-12">
+    <!-- Аватарка -->
+    <div class="w-80 flex-shrink-0">
+      <div class="glass rounded-3xl p-8 text-center">
+        <img src="{{ current_user.avatar }}" class="w-48 h-48 mx-auto rounded-3xl ring-8 ring-cyan-400/30">
+        <form method="POST" enctype="multipart/form-data" class="mt-8">
+          <label class="cursor-pointer block py-4 bg-white/10 rounded-3xl hover:bg-cyan-400 hover:text-black transition">Загрузить аватарку</label>
+          <input type="file" name="avatar" class="hidden" onchange="this.form.submit()">
+        </form>
+      </div>
+    </div>
+
+    <!-- Инфо -->
+    <div class="flex-1">
+      <h1 class="text-6xl font-bold">{{ current_user.username }}</h1>
+      <div class="flex gap-6 mt-6">
+        <div class="glass px-8 py-4 rounded-3xl">⭐ {{ current_user.rating }}</div>
+        <div class="glass px-8 py-4 rounded-3xl">{{ current_user.region }}</div>
+      </div>
+
+      <form method="POST" class="mt-16 space-y-10">
+        <div>
+          <label class="block text-2xl mb-4">О себе</label>
+          <textarea name="bio" class="w-full h-52 bg-white/10 border border-white/30 rounded-3xl p-8 text-xl">{{ current_user.bio }}</textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-8">
+          <div>
+            <label class="block text-2xl mb-4">Регион</label>
+            <input name="region" value="{{ current_user.region }}" class="w-full bg-white/10 border border-white/30 rounded-3xl px-8 py-7 text-2xl">
+          </div>
+          <div>
+            <label class="block text-2xl mb-4">Сфера</label>
+            <select name="specialty" class="w-full bg-white/10 border border-white/30 rounded-3xl px-8 py-7 text-2xl">
+              {% for cat in categories %}<option>{{ cat }}</option>{% endfor %}
+            </select>
+          </div>
+        </div>
+        <button type="submit" onclick="confettiBurst()" class="w-full py-8 text-3xl font-bold bg-gradient-to-r from-cyan-400 to-violet-500 text-black rounded-3xl">Сохранить изменения</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLAND.ru — биржа фриланса с ИИ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+        body {font-family: 'Inter', sans-serif;}
+        h1,h2,h3 {font-family: 'Manrope', sans-serif;}
+        .glass {background: rgba(255,255,255,0.12); backdrop-filter: blur(32px); border: 1px solid rgba(255,255,255,0.18);}
+        .dark .glass {background: rgba(15,23,42,0.65); border: 1px solid rgba(165,243,252,0.15);}
+        .neon {box-shadow: 0 0 25px #6366f1, 0 0 50px #a855f7;}
+        .card-hover {transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);}
+        .card-hover:hover {transform: translateY(-16px) rotate(1deg) scale(1.04); box-shadow: 0 25px 50px -12px rgb(99 102 241 / 0.4);}
+        .hero-bg {background: radial-gradient(circle at 20% 30%, rgba(165,243,252,0.4), transparent 70%);}
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-950 text-white min-h-screen">
+    <!-- HEADER -->
+    <header class="sticky top-0 z-50 glass border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-8 py-6 flex justify-between items-center">
+            <a href="/" class="flex items-center gap-4 text-4xl font-bold tracking-tighter">
+                <span class="bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">FL</span><span>AND</span>
+            </a>
+            <nav class="flex gap-10 text-lg font-medium">
+                <a href="/orders" class="hover:text-cyan-400 transition">Заказы</a>
+                <a href="/vacancies" class="hover:text-cyan-400 transition">Вакансии</a>
+                <a href="/services" class="hover:text-cyan-400 transition">Услуги</a>
+                <a href="/freelancers" class="hover:text-cyan-400 transition">Фрилансеры</a>
+                <a href="/auto_match" class="text-cyan-400 font-semibold">AI-подбор</a>
+            </nav>
+            <div class="flex items-center gap-8">
+                {% if current_user.is_authenticated %}
+                <div onclick="document.getElementById('balanceModal').classList.remove('hidden')" class="flex items-center gap-3 px-6 py-3 glass rounded-3xl cursor-pointer hover:border-cyan-400 border border-transparent transition">
+                    <i class="fa-solid fa-wallet text-cyan-400"></i>
+                    <span class="font-bold text-xl">{{ current_user.balance }} ₽</span>
+                </div>
+                <div class="relative" x-data="{open:false}">
+                    <button @click="open=!open" class="flex items-center gap-3">
+                        <img src="{{ current_user.avatar }}" class="w-10 h-10 rounded-2xl ring-4 ring-cyan-400/50">
+                    </button>
+                    <div x-show="open" class="absolute right-0 mt-4 w-80 glass rounded-3xl p-6 shadow-2xl">
+                        <a href="/profile" class="block py-4 px-6 hover:bg-white/10 rounded-2xl">👤 Профиль</a>
+                        <a href="/logout" class="block py-4 px-6 text-red-400 hover:bg-white/10 rounded-2xl">Выйти</a>
+                    </div>
+                </div>
+                {% else %}
+                <a href="/login" class="px-9 py-4 bg-white text-black font-semibold rounded-3xl hover:scale-105 transition">Войти</a>
+                {% endif %}
+                <button onclick="toggleTheme()" class="w-12 h-12 flex items-center justify-center text-2xl rounded-2xl glass">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    {% block content %}{% endblock %}
+
+    <!-- BALANCE MODAL -->
+    <div id="balanceModal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[999]">
+        <div class="glass rounded-3xl p-12 w-full max-w-md">
+            <h2 class="text-4xl font-bold mb-10">Пополнить баланс</h2>
+            <input type="text" value="5000" class="w-full bg-transparent text-6xl font-bold text-center focus:outline-none">
+            <button onclick="confettiBurst(); alert('✅ +5000 ₽ (тест)'); document.getElementById('balanceModal').classList.add('hidden')" class="mt-12 w-full py-7 bg-gradient-to-r from-cyan-400 to-violet-500 text-black font-bold text-2xl rounded-3xl">Пополнить мгновенно</button>
+        </div>
+    </div>
+
+    <script>
+        function confettiBurst() {
+            confetti({particleCount: 300, spread: 90, origin: {y: 0.6}});
+        }
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+        }
+    </script>
+</body>
+</html>

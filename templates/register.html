@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="min-h-[90vh] flex items-center justify-center py-20">
+  <div class="glass rounded-3xl p-16 max-w-2xl w-full mx-4">
+    <h1 class="text-6xl font-bold text-center mb-4">Присоединяйся к FLAND</h1>
+    <p class="text-center text-2xl text-slate-300 mb-16">Выбери роль и создай аккаунт за 30 секунд</p>
+
+    <!-- Выбор роли -->
+    <div class="grid grid-cols-2 gap-8 mb-16" x-data="{ role: 'client' }">
+      <label class="cursor-pointer group">
+        <input type="radio" name="role" value="client" class="peer hidden" checked @change="role = 'client'">
+        <div class="peer-checked:ring-4 peer-checked:ring-cyan-400 peer-checked:bg-cyan-500/10 glass rounded-3xl p-10 text-center transition-all group-hover:scale-105">
+          <div class="text-7xl mb-6">👤</div>
+          <div class="text-3xl font-bold">Я заказчик</div>
+          <div class="text-slate-400 mt-2">Ищу исполнителей</div>
+        </div>
+      </label>
+      <label class="cursor-pointer group">
+        <input type="radio" name="role" value="freelancer" class="peer hidden" @change="role = 'freelancer'">
+        <div class="peer-checked:ring-4 peer-checked:ring-violet-400 peer-checked:bg-violet-500/10 glass rounded-3xl p-10 text-center transition-all group-hover:scale-105">
+          <div class="text-7xl mb-6">🚀</div>
+          <div class="text-3xl font-bold">Я фрилансер</div>
+          <div class="text-slate-400 mt-2">Ищу заказы</div>
+        </div>
+      </label>
+    </div>
+
+    <form method="POST" class="space-y-8">
+      <input type="hidden" name="role" id="role_input" value="client">
+      <div>
+        <label class="block text-xl mb-3">Имя пользователя</label>
+        <input type="text" name="username" required class="w-full bg-white/10 border border-white/30 rounded-3xl px-8 py-7 text-2xl focus:outline-none focus:border-cyan-400">
+      </div>
+      <div>
+        <label class="block text-xl mb-3">Email</label>
+        <input type="email" name="email" required class="w-full bg-white/10 border border-white/30 rounded-3xl px-8 py-7 text-2xl focus:outline-none focus:border-cyan-400">
+      </div>
+      <div>
+        <label class="block text-xl mb-3">Пароль</label>
+        <input type="password" name="password" id="pass" required class="w-full bg-white/10 border border-white/30 rounded-3xl px-8 py-7 text-2xl focus:outline-none focus:border-cyan-400">
+        <div class="h-2 bg-white/10 rounded-full mt-4 overflow-hidden">
+          <div id="strength" class="h-full w-0 bg-gradient-to-r from-red-400 to-green-400 transition-all"></div>
+        </div>
+      </div>
+
+      <button type="submit" onclick="confettiBurst()" class="w-full py-8 text-3xl font-bold bg-gradient-to-r from-cyan-400 to-violet-500 text-black rounded-3xl hover:scale-105 transition">Создать аккаунт бесплатно</button>
+    </form>
+
+    <p class="text-center mt-12 text-slate-400">Уже есть аккаунт? <a href="/login" class="text-cyan-400 hover:underline">Войти</a></p>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('input[name="role"]').forEach(el => {
+    el.addEventListener('change', () => document.getElementById('role_input').value = el.value);
+  });
+  const pass = document.getElementById('pass');
+  const strength = document.getElementById('strength');
+  pass.addEventListener('input', () => {
+    let s = 0;
+    if (pass.value.length > 6) s += 30;
+    if (/[A-Z]/.test(pass.value)) s += 30;
+    if (/[0-9]/.test(pass.value)) s += 40;
+    strength.style.width = s + '%';
+  });
+</script>
+{% endblock %}

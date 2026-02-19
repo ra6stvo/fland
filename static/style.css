@@ -1,0 +1,66 @@
+/* static/style.css */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --primary: #22d3ee;
+  --accent: #a855f7;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+h1, h2, h3, .title {
+  font-family: 'Manrope', sans-serif;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(32px);
+  border: 1px solid rgba(165, 243, 252, 0.2);
+}
+
+.dark .glass {
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(165, 243, 252, 0.15);
+}
+
+.neon-cyan {
+  box-shadow: 0 0 25px #22d3ee, 0 0 50px #67e8f9;
+}
+
+.neon-violet {
+  box-shadow: 0 0 25px #a855f7, 0 0 50px #c084fc;
+}
+
+.card-hover {
+  transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-20px) scale(1.06) rotate(1deg);
+  box-shadow: 0 30px 60px -15px rgb(34 211 238 / 0.5);
+}
+
+.btn-big {
+  transition: all 0.4s ease;
+}
+
+.btn-big:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 40px rgb(165 243 252 / 0.6);
+}
+
+.modal-pop {
+  animation: pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes pop {
+  0% { transform: scale(0.6) translateY(80px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* Перламутровый градиент на всей странице */
+.hero-bg {
+  background: radial-gradient(circle at 30% 20%, rgba(165,243,252,0.35), transparent 70%);
+}

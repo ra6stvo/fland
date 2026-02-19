@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-5xl mx-auto px-8 py-16">
+  <div class="glass rounded-3xl p-16">
+    <h1 class="text-5xl font-bold">{{ service.title }}</h1>
+    <div class="mt-8 text-6xl font-bold text-violet-400">{{ service.price }} ₽</div>
+    <div class="mt-16 text-2xl leading-relaxed">{{ service.description }}</div>
+    
+    <button onclick="alert('Услуга добавлена в корзину! 🛒'); confettiBurst()" class="mt-20 w-full py-9 text-3xl font-bold bg-gradient-to-r from-cyan-400 to-violet-500 text-black rounded-3xl btn-big">Купить услугу</button>
+  </div>
+</div>
+{% endblock %}

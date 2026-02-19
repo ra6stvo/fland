@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="min-h-[90vh] flex items-center justify-center">
+  <div class="glass rounded-3xl p-16 max-w-xl w-full">
+    <h1 class="text-6xl font-bold text-center mb-4">С возвращением</h1>
+    <p class="text-2xl text-center text-slate-300 mb-16">Войди и начни зарабатывать / заказывать</p>
+
+    <form method="POST" class="space-y-8">
+      <div>
+        <label class="block text-xl mb-3">Email</label>
+        <input type="email" name="email" required class="w-full bg-white/10 border border-white/30 rounded-3xl px-8 py-7 text-2xl focus:outline-none focus:border-cyan-400">
+      </div>
+      <div>
+        <label class="block text-xl mb-3">Пароль</label>
+        <input type="password" name="password" required class="w-full bg-white/10 border border-white/30 rounded-3xl px-8 py-7 text-2xl focus:outline-none focus:border-cyan-400">
+      </div>
+
+      <button type="submit" onclick="confettiBurst()" class="w-full py-8 text-3xl font-bold bg-gradient-to-r from-cyan-400 to-violet-500 text-black rounded-3xl">Войти в аккаунт</button>
+    </form>
+
+    <!-- Социальные кнопки -->
+    <div class="grid grid-cols-3 gap-4 mt-12">
+      <button onclick="confettiBurst()" class="glass py-6 rounded-3xl hover:scale-110 transition text-2xl">VK</button>
+      <button onclick="confettiBurst()" class="glass py-6 rounded-3xl hover:scale-110 transition text-2xl">TG</button>
+      <button onclick="confettiBurst()" class="glass py-6 rounded-3xl hover:scale-110 transition text-2xl">Google</button>
+    </div>
+
+    <p class="text-center mt-12 text-slate-400">Нет аккаунта? <a href="/register" class="text-cyan-400 hover:underline">Зарегистрироваться</a></p>
+  </div>
+</div>
+{% endblock %}

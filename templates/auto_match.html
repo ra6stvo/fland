@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-4xl mx-auto px-8 py-24 text-center">
+  <h1 class="text-7xl font-bold mb-6">AI-подбор фрилансера</h1>
+  <p class="text-3xl text-slate-300 mb-16">Опиши задачу — ИИ найдёт лучших за 3 секунды</p>
+
+  <form id="aiForm" method="POST" class="glass rounded-3xl p-16">
+    <textarea name="description" id="tz" placeholder="Нужен современный лендинг для кофейни с анимациями..." class="w-full h-64 bg-transparent text-2xl focus:outline-none resize-none"></textarea>
+    <button type="button" onclick="runAI()" class="mt-12 w-full py-10 text-4xl font-bold bg-gradient-to-r from-cyan-400 via-violet-400 to-fuchsia-400 text-black rounded-3xl">Запустить ИИ-подбор</button>
+  </form>
+
+  <div id="results" class="hidden mt-16 grid grid-cols-3 gap-8"></div>
+</div>
+
+<script>
+  async function runAI() {
+    const btn = document.querySelector('button');
+    btn.innerHTML = 'ИИ думает<span class="animate-pulse">...</span>';
+    const res = await fetch('/auto_match', {method:'POST', body: new FormData(document.getElementById('aiForm'))});
+    const data = await res.json();
+    
+    let html = '';
+    data.forEach(f => {
+      html += `
+        <a href="/freelancer/${f.id}" class="card-hover glass rounded-3xl p-8 text-left">
+          <img src="${f.avatar}" class="w-24 h-24 rounded-2xl mx-auto mb-6">
+          <div class="text-3xl font-bold text-center">${f.username}</div>
+          <div class="text-cyan-400 text-center mt-2">${f.specialty}</div>
+          <div class="text-4xl font-bold text-center mt-8">⭐ ${f.rating}</div>
+        </a>`;
+    });
+    document.getElementById('results').innerHTML = html;
+    document.getElementById('results').classList.remove('hidden');
+    confettiBurst();
+    btn.innerHTML = 'Готово!';
+  }
+</script>
+{% endblock %}

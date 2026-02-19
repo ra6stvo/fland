@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-7xl mx-auto px-8 py-16">
+  <div class="flex justify-between items-center mb-12">
+    <h1 class="text-6xl font-bold">Услуги</h1>
+    <a href="/place_service" class="px-14 py-6 bg-gradient-to-r from-cyan-400 to-violet-500 text-black font-bold text-3xl rounded-3xl btn-big">+ Опубликовать услугу</a>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    {% for s in services %}
+    <a href="/service/{{ s.id }}" class="card-hover glass rounded-3xl p-10 block">
+      <div class="text-violet-400">{{ s.category }}</div>
+      <h3 class="text-3xl font-bold mt-6">{{ s.title }}</h3>
+      <div class="mt-10 text-5xl font-bold">{{ s.price }} ₽</div>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

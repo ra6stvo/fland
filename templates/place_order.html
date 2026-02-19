@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-4xl mx-auto px-8 py-20">
+  <h1 class="text-6xl font-bold text-center mb-16">Разместить новый заказ</h1>
+  <form method="POST" class="glass rounded-3xl p-16 space-y-12">
+    <div>
+      <label class="block text-2xl mb-4">Заголовок заказа</label>
+      <input name="title" required class="w-full bg-white/10 border border-white/30 rounded-3xl px-10 py-8 text-3xl">
+    </div>
+    <div>
+      <label class="block text-2xl mb-4">Описание</label>
+      <textarea name="description" required class="w-full h-64 bg-white/10 border border-white/30 rounded-3xl p-10 text-2xl"></textarea>
+    </div>
+    <div class="grid grid-cols-2 gap-12">
+      <div>
+        <label class="block text-2xl mb-4">Бюджет (кратен 500 ₽)</label>
+        <input type="number" name="budget" step="500" required class="w-full bg-white/10 border border-white/30 rounded-3xl px-10 py-8 text-4xl">
+      </div>
+      <div>
+        <label class="block text-2xl mb-4">Дедлайн</label>
+        <input type="date" name="deadline" required class="w-full bg-white/10 border border-white/30 rounded-3xl px-10 py-8 text-3xl">
+      </div>
+    </div>
+    <div>
+      <label class="block text-2xl mb-4">Категория</label>
+      <select name="category" class="w-full bg-white/10 border border-white/30 rounded-3xl px-10 py-8 text-3xl">
+        {% for c in categories %}<option>{{ c }}</option>{% endfor %}
+      </select>
+    </div>
+    <button type="submit" onclick="confettiBurst()" class="w-full py-10 text-4xl font-bold bg-gradient-to-r from-cyan-400 to-violet-500 text-black rounded-3xl">Опубликовать заказ</button>
+  </form>
+</div>
+{% endblock %}
